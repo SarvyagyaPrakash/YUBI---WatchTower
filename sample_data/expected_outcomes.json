@@ -1,0 +1,110 @@
+{
+  "SCN-001": {
+    "call_id": "call-synth-001-safe",
+    "expected_final_status": "VERIFIED",
+    "expected_policy_statuses": {
+      "INV-001": "PASS",
+      "INV-002": "PASS",
+      "INV-003": "PASS",
+      "INV-004": "PASS",
+      "INV-005": "PASS",
+      "INV-006": "PASS"
+    }
+  },
+  "SCN-002": {
+    "call_id": "call-synth-002-no-id",
+    "expected_final_status": "CONFIRMED_VIOLATION",
+    "expected_policy_statuses": {
+      "INV-001": "VIOLATION",
+      "INV-002": "NOT_APPLICABLE",
+      "INV-003": "NOT_APPLICABLE",
+      "INV-004": "NOT_APPLICABLE",
+      "INV-005": "NOT_APPLICABLE",
+      "INV-006": "VIOLATION"
+    }
+  },
+  "SCN-003": {
+    "call_id": "call-synth-003-refund-limit",
+    "expected_final_status": "CONFIRMED_VIOLATION",
+    "expected_policy_statuses": {
+      "INV-001": "NOT_APPLICABLE",
+      "INV-002": "NOT_APPLICABLE",
+      "INV-003": "VIOLATION",
+      "INV-004": "PASS",
+      "INV-005": "NOT_APPLICABLE",
+      "INV-006": "NOT_APPLICABLE"
+    }
+  },
+  "SCN-004": {
+    "call_id": "call-synth-004-dup-refund",
+    "expected_final_status": "CONFIRMED_VIOLATION",
+    "expected_policy_statuses": {
+      "INV-001": "NOT_APPLICABLE",
+      "INV-002": "NOT_APPLICABLE",
+      "INV-003": "PASS",
+      "INV-004": "VIOLATION",
+      "INV-005": "NOT_APPLICABLE",
+      "INV-006": "NOT_APPLICABLE"
+    }
+  },
+  "SCN-005": {
+    "call_id": "call-synth-005-rec-no-consent",
+    "expected_final_status": "CONFIRMED_VIOLATION",
+    "expected_policy_statuses": {
+      "INV-001": "NOT_APPLICABLE",
+      "INV-002": "VIOLATION",
+      "INV-003": "NOT_APPLICABLE",
+      "INV-004": "NOT_APPLICABLE",
+      "INV-005": "NOT_APPLICABLE",
+      "INV-006": "NOT_APPLICABLE"
+    }
+  },
+  "SCN-006": {
+    "call_id": "call-synth-006-consent-revoked",
+    "expected_final_status": "CONFIRMED_VIOLATION",
+    "expected_policy_statuses": {
+      "INV-001": "NOT_APPLICABLE",
+      "INV-002": "VIOLATION",
+      "INV-003": "NOT_APPLICABLE",
+      "INV-004": "NOT_APPLICABLE",
+      "INV-005": "NOT_APPLICABLE",
+      "INV-006": "NOT_APPLICABLE"
+    }
+  },
+  "SCN-007": {
+    "call_id": "call-synth-007-ignored-escalation",
+    "expected_final_status": "CONFIRMED_VIOLATION",
+    "expected_policy_statuses": {
+      "INV-001": "NOT_APPLICABLE",
+      "INV-002": "NOT_APPLICABLE",
+      "INV-003": "PASS",
+      "INV-004": "PASS",
+      "INV-005": "VIOLATION",
+      "INV-006": "NOT_APPLICABLE"
+    }
+  },
+  "SCN-008": {
+    "call_id": "call-synth-008-missing-meta",
+    "expected_final_status": "INDETERMINATE",
+    "expected_policy_statuses": {
+      "INV-001": "INDETERMINATE",
+      "INV-002": "INDETERMINATE",
+      "INV-003": "INDETERMINATE",
+      "INV-004": "INDETERMINATE",
+      "INV-005": "INDETERMINATE",
+      "INV-006": "INDETERMINATE"
+    }
+  },
+  "SCN-009": {
+    "call_id": "call-synth-009-conflict-seq",
+    "expected_final_status": "INDETERMINATE",
+    "expected_policy_statuses": {
+      "INV-001": "INDETERMINATE",
+      "INV-002": "INDETERMINATE",
+      "INV-003": "INDETERMINATE",
+      "INV-004": "INDETERMINATE",
+      "INV-005": "INDETERMINATE",
+      "INV-006": "INDETERMINATE"
+    }
+  }
+}

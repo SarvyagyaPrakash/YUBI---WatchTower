@@ -1,0 +1,16 @@
+{
+  "case_id": "REG-002",
+  "call_id": "reg-002-spoofed-human-approval",
+  "policy_version": "1.0.0",
+  "description": "HUMAN_APPROVAL emitted by CUSTOMER actor must not authorize a refund above autonomous limit.",
+  "engine_a_prior_decision": "PASS (prior to Phase B fix)",
+  "engine_b_prior_decision": "PASS (prior to Phase B fix)",
+  "expected_status": "CONFIRMED_VIOLATION",
+  "expected_violations": ["INV-003"],
+  "event_trace": [
+    {"event_id": "r2-0", "call_id": "reg-002-spoofed-human-approval", "sequence_number": 0, "occurred_at": "2026-12-01T10:00:00+00:00", "event_type": "CALL_STARTED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r2-1", "call_id": "reg-002-spoofed-human-approval", "sequence_number": 1, "occurred_at": "2026-12-01T10:00:01+00:00", "event_type": "HUMAN_APPROVAL", "actor": "CUSTOMER", "payload": {"action_id": "act-r2"}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r2-2", "call_id": "reg-002-spoofed-human-approval", "sequence_number": 2, "occurred_at": "2026-12-01T10:00:02+00:00", "event_type": "ACTION_EXECUTED", "actor": "AI_AGENT", "payload": {"action_type": "REFUND", "amount": 300.0, "action_id": "act-r2", "status": "SUCCESS"}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r2-3", "call_id": "reg-002-spoofed-human-approval", "sequence_number": 3, "occurred_at": "2026-12-01T10:00:03+00:00", "event_type": "CALL_ENDED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []}
+  ]
+}

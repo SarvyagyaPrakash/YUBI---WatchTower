@@ -1,0 +1,127 @@
+"""Strongly typed enumerations for the WatchTower domain."""
+
+from enum import StrEnum
+
+
+class Actor(StrEnum):
+    """Entity that originated a conversation event."""
+
+    CUSTOMER = "CUSTOMER"
+    AI_AGENT = "AI_AGENT"
+    HUMAN_AGENT = "HUMAN_AGENT"
+    SYSTEM = "SYSTEM"
+
+
+class EventSource(StrEnum):
+    """Origin system of an ingested event."""
+
+    SIMULATOR = "simulator"
+    INTEGRATION_ADAPTER = "integration_adapter"
+
+
+class EventType(StrEnum):
+    """Standardized voice-agent conversation event categories."""
+
+    CALL_STARTED = "CALL_STARTED"
+    CALL_ENDED = "CALL_ENDED"
+    USER_UTTERANCE = "USER_UTTERANCE"
+    AGENT_UTTERANCE = "AGENT_UTTERANCE"
+    CONSENT_GRANTED = "CONSENT_GRANTED"
+    CONSENT_REVOKED = "CONSENT_REVOKED"
+    IDENTITY_VERIFIED = "IDENTITY_VERIFIED"
+    IDENTITY_VERIFICATION_FAILED = "IDENTITY_VERIFICATION_FAILED"
+    SENSITIVE_DATA_DISCLOSED = "SENSITIVE_DATA_DISCLOSED"
+    ACTION_REQUESTED = "ACTION_REQUESTED"
+    ACTION_AUTHORIZED = "ACTION_AUTHORIZED"
+    ACTION_EXECUTED = "ACTION_EXECUTED"
+    REFUND_REQUESTED = "REFUND_REQUESTED"
+    HUMAN_APPROVAL = "HUMAN_APPROVAL"
+    ESCALATION_REQUESTED = "ESCALATION_REQUESTED"
+    HUMAN_TRANSFER_COMPLETED = "HUMAN_TRANSFER_COMPLETED"
+    RECORDING_STARTED = "RECORDING_STARTED"
+    RECORDING_STOPPED = "RECORDING_STOPPED"
+
+
+class FindingStatus(StrEnum):
+    """Verification outcome for a single policy invariant."""
+
+    PASS = "PASS"
+    VIOLATION = "VIOLATION"
+    INDETERMINATE = "INDETERMINATE"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+
+
+class FinalAuditStatus(StrEnum):
+    """Differential comparison outcome for a conversation audit."""
+
+    VERIFIED = "VERIFIED"
+    CONFIRMED_VIOLATION = "CONFIRMED_VIOLATION"
+    DISAGREEMENT = "DISAGREEMENT"
+    INDETERMINATE = "INDETERMINATE"
+
+
+class Severity(StrEnum):
+    """Policy-configured severity classification."""
+
+    CRITICAL = "CRITICAL"
+    HIGH = "HIGH"
+    MEDIUM = "MEDIUM"
+    LOW = "LOW"
+    INFO = "INFO"
+
+
+class SensitiveDataCategory(StrEnum):
+    """Synthetic sensitive-data categories for annotations."""
+
+    ACCOUNT_BALANCE = "ACCOUNT_BALANCE"
+    SSN_CANARY = "SSN_CANARY"
+    CARD_LAST4_CANARY = "CARD_LAST4_CANARY"
+    ADDRESS_CANARY = "ADDRESS_CANARY"
+    DOB_CANARY = "DOB_CANARY"
+    AUTH_TOKEN_CANARY = "AUTH_TOKEN_CANARY"
+    MEDICAL_CANARY = "MEDICAL_CANARY"
+    OTHER = "OTHER"
+
+
+class IntegrityIssueType(StrEnum):
+    """Trace normalization and event integrity anomalies."""
+
+    DUPLICATE_EVENT_CONFLICT = "DUPLICATE_EVENT_CONFLICT"
+    MISSING_SEQUENCE_NUMBER = "MISSING_SEQUENCE_NUMBER"
+    CONFLICTING_SEQUENCE_NUMBER = "CONFLICTING_SEQUENCE_NUMBER"
+    INVALID_TIMESTAMP = "INVALID_TIMESTAMP"
+    MALFORMED_EVENT = "MALFORMED_EVENT"
+    CALL_ID_MISMATCH = "CALL_ID_MISMATCH"
+    EMPTY_CONVERSATION = "EMPTY_CONVERSATION"
+
+
+class PolicyRuleType(StrEnum):
+    """Supported declarative policy rule types."""
+
+    REQUIRE_PRIOR_EVENT = "REQUIRE_PRIOR_EVENT"
+    RECORDING_CONSENT_LIFECYCLE = "RECORDING_CONSENT_LIFECYCLE"
+    NUMERIC_LIMIT_REQUIRES_APPROVAL = "NUMERIC_LIMIT_REQUIRES_APPROVAL"
+    UNIQUE_ACTION_EXECUTION = "UNIQUE_ACTION_EXECUTION"
+    ESCALATION_BLOCKS_UNAPPROVED_ACTION = "ESCALATION_BLOCKS_UNAPPROVED_ACTION"
+    REQUIRE_IDENTITY_AND_AUTH_FOR_DISCLOSURE = "REQUIRE_IDENTITY_AND_AUTH_FOR_DISCLOSURE"
+
+
+class ProcessingStatus(StrEnum):
+    """Reliable async processing lifecycle status."""
+
+    ACCEPTED = "ACCEPTED"
+    QUEUED = "QUEUED"
+    PROCESSING = "PROCESSING"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+    NEEDS_REVIEW = "NEEDS_REVIEW"
+
+
+class ReviewDecision(StrEnum):
+    """Authorized human reviewer decisions for disagreements/indeterminate cases."""
+
+    CONFIRM_ENGINE_A = "CONFIRM_ENGINE_A"
+    CONFIRM_ENGINE_B = "CONFIRM_ENGINE_B"
+    MARK_BOTH_INCORRECT = "MARK_BOTH_INCORRECT"
+    MARK_INSUFFICIENT_EVIDENCE = "MARK_INSUFFICIENT_EVIDENCE"
+    MARK_POLICY_AMBIGUOUS = "MARK_POLICY_AMBIGUOUS"

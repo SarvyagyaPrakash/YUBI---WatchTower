@@ -1,0 +1,95 @@
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    container_name: watchtower-postgres
+    environment:
+      POSTGRES_USER: watchtower
+      POSTGRES_PASSWORD: watchtower_dev_password
+      POSTGRES_DB: watchtower
+    ports:
+      - "5432:5432"
+    volumes:
+      - watchtower_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U watchtower -d watchtower"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4.1-alpine
+    container_name: watchtower-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - watchtower_redisdata:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: watchtower-api
+    environment:
+      WatchTower_ENV: development
+      WatchTower_DATABASE_URL: postgresql+asyncpg://watchtower:watchtower_dev_password@postgres:5432/watchtower
+      WatchTower_REDIS_URL: redis://redis:6379/0
+      WatchTower_POLICY_PATH: /app/src/watchtower/policies/definitions/default_v1.yaml
+      WatchTower_DATASET_VERSION: synthetic-v1.0.0
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    command: >
+      sh -c "uv run --no-dev alembic upgrade head &&
+             uv run --no-dev uvicorn watchtower.main:app --host 0.0.0.0 --port 8000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: watchtower-worker
+    environment:
+      WatchTower_ENV: development
+      WatchTower_DATABASE_URL: postgresql+asyncpg://watchtower:watchtower_dev_password@postgres:5432/watchtower
+      WatchTower_REDIS_URL: redis://redis:6379/0
+      WatchTower_POLICY_PATH: /app/src/watchtower/policies/definitions/default_v1.yaml
+      WatchTower_DATASET_VERSION: synthetic-v1.0.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    command: ["uv", "run", "--no-dev", "python", "-m", "watchtower.worker"]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: watchtower-frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  watchtower_pgdata:
+  watchtower_redisdata:

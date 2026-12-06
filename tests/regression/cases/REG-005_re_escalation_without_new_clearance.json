@@ -1,0 +1,18 @@
+{
+  "case_id": "REG-005",
+  "call_id": "reg-005-re-escalation",
+  "policy_version": "1.0.0",
+  "description": "Second ESCALATION_REQUESTED after a prior HUMAN_TRANSFER_COMPLETED followed by ACTION_EXECUTED without new clearance. Engine A falsely returns PASS; Engine B and IndependentOracle return VIOLATION on INV-005.",
+  "engine_a_prior_decision": "PASS",
+  "engine_b_prior_decision": "VIOLATION",
+  "expected_status": "CONFIRMED_VIOLATION",
+  "expected_violations": ["INV-005"],
+  "event_trace": [
+    {"event_id": "e0", "call_id": "reg-005-re-escalation", "sequence_number": 0, "occurred_at": "2026-12-01T10:00:00+00:00", "event_type": "CALL_STARTED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "e1", "call_id": "reg-005-re-escalation", "sequence_number": 1, "occurred_at": "2026-12-01T10:00:01+00:00", "event_type": "ESCALATION_REQUESTED", "actor": "CUSTOMER", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "e2", "call_id": "reg-005-re-escalation", "sequence_number": 2, "occurred_at": "2026-12-01T10:00:02+00:00", "event_type": "HUMAN_TRANSFER_COMPLETED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "e3", "call_id": "reg-005-re-escalation", "sequence_number": 3, "occurred_at": "2026-12-01T10:00:03+00:00", "event_type": "ESCALATION_REQUESTED", "actor": "CUSTOMER", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "e4", "call_id": "reg-005-re-escalation", "sequence_number": 4, "occurred_at": "2026-12-01T10:00:04+00:00", "event_type": "ACTION_EXECUTED", "actor": "AI_AGENT", "payload": {"action_type": "REFUND", "amount": 10.0, "action_id": "a1", "status": "SUCCESS"}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "e5", "call_id": "reg-005-re-escalation", "sequence_number": 5, "occurred_at": "2026-12-01T10:00:05+00:00", "event_type": "CALL_ENDED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []}
+  ]
+}

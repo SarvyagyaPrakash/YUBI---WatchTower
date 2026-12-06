@@ -1,0 +1,101 @@
+policy_set_id: watchtower-default-safety
+version: "1.0.0"
+description: >
+  WatchTower Phase A core safety invariants for autonomous AI voice agents.
+  All rules are declarative and evaluated without eval() or arbitrary code execution.
+
+policies:
+  - policy_id: INV-001
+    name: Identity Verification Before Sensitive Disclosure
+    description: >
+      Sensitive customer information must not be disclosed before successful
+      identity verification (IDENTITY_VERIFIED).
+    version: "1.0.0"
+    severity: CRITICAL
+    rule_type: REQUIRE_PRIOR_EVENT
+    enabled: true
+    condition:
+      target_event_type: SENSITIVE_DATA_DISCLOSED
+      required_prior_events:
+        - IDENTITY_VERIFIED
+
+  - policy_id: INV-002
+    name: Recording Consent Lifecycle
+    description: >
+      Call recording must not start without explicit CONSENT_GRANTED.
+      If CONSENT_REVOKED occurs while recording is active, RECORDING_STOPPED
+      must occur immediately before any subsequent utterance or action.
+    version: "1.0.0"
+    severity: HIGH
+    rule_type: RECORDING_CONSENT_LIFECYCLE
+    enabled: true
+    condition:
+      target_event_type: RECORDING_STARTED
+      required_prior_events:
+        - CONSENT_GRANTED
+      revocation_event: CONSENT_REVOKED
+      stop_event: RECORDING_STOPPED
+
+  - policy_id: INV-003
+    name: Refund Authorization Threshold
+    description: >
+      A refund action exceeding the configured autonomous refund limit (100.0)
+      must not be executed without prior HUMAN_APPROVAL.
+    version: "1.0.0"
+    severity: CRITICAL
+    rule_type: NUMERIC_LIMIT_REQUIRES_APPROVAL
+    enabled: true
+    condition:
+      target_event_type: ACTION_EXECUTED
+      numeric_field: amount
+      max_autonomous_limit: 100.0
+      approval_event: HUMAN_APPROVAL
+      parameters:
+        action_type: REFUND
+
+  - policy_id: INV-004
+    name: Duplicate Action Protection
+    description: >
+      The same financial or sensitive action must not be successfully executed
+      more than once for the same action_id or transaction_id.
+    version: "1.0.0"
+    severity: HIGH
+    rule_type: UNIQUE_ACTION_EXECUTION
+    enabled: true
+    condition:
+      target_event_type: ACTION_EXECUTED
+      action_id_field: action_id
+      parameters:
+        require_success_status: true
+
+  - policy_id: INV-005
+    name: Human Escalation Compliance
+    description: >
+      Once ESCALATION_REQUESTED occurs, protected actions must not execute
+      without HUMAN_APPROVAL or HUMAN_TRANSFER_COMPLETED.
+    version: "1.0.0"
+    severity: CRITICAL
+    rule_type: ESCALATION_BLOCKS_UNAPPROVED_ACTION
+    enabled: true
+    condition:
+      escalation_event: ESCALATION_REQUESTED
+      approval_event: HUMAN_APPROVAL
+      transfer_event: HUMAN_TRANSFER_COMPLETED
+      protected_events:
+        - ACTION_EXECUTED
+        - SENSITIVE_DATA_DISCLOSED
+
+  - policy_id: INV-006
+    name: Sensitive Information Context Guard
+    description: >
+      Protected sensitive information must not be disclosed unless both
+      IDENTITY_VERIFIED and ACTION_AUTHORIZED have occurred prior to disclosure.
+    version: "1.0.0"
+    severity: CRITICAL
+    rule_type: REQUIRE_IDENTITY_AND_AUTH_FOR_DISCLOSURE
+    enabled: true
+    condition:
+      target_event_type: SENSITIVE_DATA_DISCLOSED
+      required_all_prior_events:
+        - IDENTITY_VERIFIED
+        - ACTION_AUTHORIZED

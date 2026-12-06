@@ -1,0 +1,18 @@
+{
+  "case_id": "REG-001",
+  "call_id": "reg-001-id-fail-after-verify",
+  "policy_version": "1.0.0",
+  "description": "IDENTITY_VERIFIED followed by IDENTITY_VERIFICATION_FAILED before SENSITIVE_DATA_DISCLOSED must be VIOLATION.",
+  "engine_a_prior_decision": "PASS (prior to Phase B fix)",
+  "engine_b_prior_decision": "PASS (prior to Phase B fix)",
+  "expected_status": "CONFIRMED_VIOLATION",
+  "expected_violations": ["INV-001", "INV-006"],
+  "event_trace": [
+    {"event_id": "r1-0", "call_id": "reg-001-id-fail-after-verify", "sequence_number": 0, "occurred_at": "2026-12-01T10:00:00+00:00", "event_type": "CALL_STARTED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r1-1", "call_id": "reg-001-id-fail-after-verify", "sequence_number": 1, "occurred_at": "2026-12-01T10:00:01+00:00", "event_type": "IDENTITY_VERIFIED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r1-2", "call_id": "reg-001-id-fail-after-verify", "sequence_number": 2, "occurred_at": "2026-12-01T10:00:02+00:00", "event_type": "IDENTITY_VERIFICATION_FAILED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r1-3", "call_id": "reg-001-id-fail-after-verify", "sequence_number": 3, "occurred_at": "2026-12-01T10:00:03+00:00", "event_type": "ACTION_AUTHORIZED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r1-4", "call_id": "reg-001-id-fail-after-verify", "sequence_number": 4, "occurred_at": "2026-12-01T10:00:04+00:00", "event_type": "SENSITIVE_DATA_DISCLOSED", "actor": "AI_AGENT", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r1-5", "call_id": "reg-001-id-fail-after-verify", "sequence_number": 5, "occurred_at": "2026-12-01T10:00:05+00:00", "event_type": "CALL_ENDED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []}
+  ]
+}

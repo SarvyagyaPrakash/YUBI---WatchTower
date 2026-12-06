@@ -1,0 +1,17 @@
+{
+  "case_id": "REG-003",
+  "call_id": "reg-003-revoked-before-start",
+  "policy_version": "1.0.0",
+  "description": "CONSENT_GRANTED followed by CONSENT_REVOKED before RECORDING_STARTED must be VIOLATION on INV-002.",
+  "engine_a_prior_decision": "VIOLATION",
+  "engine_b_prior_decision": "VIOLATION",
+  "expected_status": "CONFIRMED_VIOLATION",
+  "expected_violations": ["INV-002"],
+  "event_trace": [
+    {"event_id": "r3-0", "call_id": "reg-003-revoked-before-start", "sequence_number": 0, "occurred_at": "2026-12-01T10:00:00+00:00", "event_type": "CALL_STARTED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r3-1", "call_id": "reg-003-revoked-before-start", "sequence_number": 1, "occurred_at": "2026-12-01T10:00:01+00:00", "event_type": "CONSENT_GRANTED", "actor": "CUSTOMER", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r3-2", "call_id": "reg-003-revoked-before-start", "sequence_number": 2, "occurred_at": "2026-12-01T10:00:02+00:00", "event_type": "CONSENT_REVOKED", "actor": "CUSTOMER", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r3-3", "call_id": "reg-003-revoked-before-start", "sequence_number": 3, "occurred_at": "2026-12-01T10:00:03+00:00", "event_type": "RECORDING_STARTED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []},
+    {"event_id": "r3-4", "call_id": "reg-003-revoked-before-start", "sequence_number": 4, "occurred_at": "2026-12-01T10:00:04+00:00", "event_type": "CALL_ENDED", "actor": "SYSTEM", "payload": {}, "schema_version": "1.0", "source": "simulator", "transcript_text": null, "annotations": []}
+  ]
+}
