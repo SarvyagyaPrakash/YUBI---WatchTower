@@ -66,7 +66,7 @@ export function RegressionLab() {
       {selected ? (
         <div className="card">
           <h3 style={{ marginTop: 0 }}>Trace Details: {selected.case_id}</h3>
-          <pre style={{ fontSize: 12, overflowX: "auto", color: "#93c5fd" }}>
+          <pre style={{ fontSize: 12, overflowX: "auto", color: "#171E19", background: "#F7F7F2", padding: 12, border: "1px solid #D9DDD5" }}>
             {JSON.stringify(selected.event_trace, null, 2)}
           </pre>
         </div>

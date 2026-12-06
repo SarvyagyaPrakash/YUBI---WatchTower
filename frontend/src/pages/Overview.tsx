@@ -17,7 +17,7 @@ import { watchtowerApi } from "../api/endpoints";
 import { MetricCard } from "../components/common/MetricCard";
 import { StatusBadge } from "../components/common/StatusBadge";
 
-const OUTCOME_COLORS = ["#10b981", "#ef4444", "#f59e0b", "#a855f7"];
+const OUTCOME_COLORS = ["#15803D", "#B91C1C", "#FFE17C", "#A5AAA4"];
 
 export function Overview() {
   const [range, setRange] = useState("24h");
@@ -122,11 +122,11 @@ export function Overview() {
           <div style={{ height: 240 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={latencyChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#253355" />
-                <XAxis dataKey="call" stroke="#93a4c7" fontSize={11} />
-                <YAxis stroke="#93a4c7" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D9DDD5" />
+                <XAxis dataKey="call" stroke="#555D57" fontSize={11} />
+                <YAxis stroke="#555D57" fontSize={11} />
                 <Tooltip />
-                <Bar dataKey="ms" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="ms" fill="#171E19" radius={[2, 2, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -139,11 +139,11 @@ export function Overview() {
           <div style={{ height: 220 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={s.violations_by_policy}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#253355" />
-                <XAxis dataKey="policy_id" stroke="#93a4c7" fontSize={11} />
-                <YAxis stroke="#93a4c7" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D9DDD5" />
+                <XAxis dataKey="policy_id" stroke="#555D57" fontSize={11} />
+                <YAxis stroke="#555D57" fontSize={11} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#ef4444" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="#B91C1C" radius={[2, 2, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -155,8 +155,8 @@ export function Overview() {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie data={s.agreement_vs_disagreement} dataKey="value" nameKey="name" outerRadius={80} label>
-                  <Cell fill="#10b981" />
-                  <Cell fill="#f59e0b" />
+                  <Cell fill="#171E19" />
+                  <Cell fill="#FFE17C" />
                 </Pie>
                 <Tooltip />
               </PieChart>

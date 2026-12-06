@@ -46,11 +46,11 @@ export function Performance() {
             <div style={{ height: 240 }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={modes}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#253355" />
-                  <XAxis dataKey="mode" stroke="#93a4c7" fontSize={11} />
-                  <YAxis stroke="#93a4c7" fontSize={11} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D9DDD5" />
+                  <XAxis dataKey="mode" stroke="#555D57" fontSize={11} />
+                  <YAxis stroke="#555D57" fontSize={11} />
                   <Tooltip />
-                  <Bar dataKey="calls_per_second" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="calls_per_second" fill="#171E19" radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

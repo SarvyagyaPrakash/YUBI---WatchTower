@@ -56,7 +56,7 @@ export function DisagreementReview() {
         <div className="card">
           <h3 style={{ marginTop: 0 }}>Unresolved Disagreements ({disagreements.length})</h3>
           {disagreements.length === 0 ? (
-            <p style={{ color: "#93a4c7" }}>No engine disagreements currently flagged.</p>
+            <p style={{ color: "#555D57" }}>No engine disagreements currently flagged.</p>
           ) : (
             disagreements.map((d) => (
               <div
@@ -64,8 +64,9 @@ export function DisagreementReview() {
                 onClick={() => setSelectedId(d.disagreement_id)}
                 style={{
                   padding: 12,
-                  borderRadius: 8,
-                  border: selectedId === d.disagreement_id ? "1px solid #3b82f6" : "1px solid #253355",
+                  borderRadius: 3,
+                  border: selectedId === d.disagreement_id ? "2px solid #171E19" : "1px solid #D9DDD5",
+                  background: selectedId === d.disagreement_id ? "#FFE17C" : "#F7F7F2",
                   marginBottom: 10,
                   cursor: "pointer",
                 }}
@@ -74,7 +75,7 @@ export function DisagreementReview() {
                   <strong>{d.call_id} ({d.policy_id})</strong>
                   <StatusBadge status={d.severity} />
                 </div>
-                <div style={{ fontSize: 12.5, color: "#cbd5e1", marginTop: 4 }}>{d.reason}</div>
+                <div style={{ fontSize: 12.5, color: "#171E19", marginTop: 4 }}>{d.reason}</div>
               </div>
             ))
           )}

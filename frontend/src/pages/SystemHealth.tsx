@@ -34,8 +34,8 @@ export function SystemHealth() {
 
       <div className="card">
         <h3 style={{ marginTop: 0 }}>Diagnostics</h3>
-        <p style={{ fontSize: 13.5, color: "#cbd5e1" }}>Redis: {h.redis.detail}</p>
-        <p style={{ fontSize: 13.5, color: "#cbd5e1" }}>
+        <p style={{ fontSize: 13.5, color: "#171E19" }}>Redis: {h.redis.detail}</p>
+        <p style={{ fontSize: 13.5, color: "#171E19" }}>
           Database: {h.database.connected ? "Healthy (SELECT 1 succeeded)" : h.database.detail}
         </p>
       </div>

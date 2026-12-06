@@ -112,7 +112,7 @@ export function AuditExplorer() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 14 }}>
-          <span style={{ color: "#93a4c7", fontSize: 13 }}>
+          <span style={{ color: "#555D57", fontSize: 13 }}>
             Showing {items.length} of {total} audit runs
           </span>
           <div style={{ display: "flex", gap: 8 }}>

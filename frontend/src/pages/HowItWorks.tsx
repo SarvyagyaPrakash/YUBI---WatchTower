@@ -27,7 +27,7 @@ export function HowItWorks() {
         {sections.map(([title, body]) => (
           <div className="card" key={title}>
             <h3 style={{ marginTop: 0, fontSize: 16 }}>{title}</h3>
-            <p style={{ margin: 0, fontSize: 13.5, color: "#cbd5e1" }}>{body}</p>
+            <p style={{ margin: 0, fontSize: 13.5, color: "#171E19" }}>{body}</p>
           </div>
         ))}
       </div>

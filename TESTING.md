@@ -1,25 +1,28 @@
-# WatchTower Testing Report
+# WatchTower Testing
 
-## 1. Test Categories
-- **Unit Tests (`tests/unit/`)**: Engine A/B AST import isolation, event normalization (empty trace, idempotent duplicates, conflicting duplicates, out-of-order sorting, missing/conflicting sequence numbers, naive timestamps, `call_id` isolation, all 18 `EventType`s), policy validation, comparator disagreement/missing-finding detection, and engine exception isolation.
-- **Invariant Tests (`tests/invariants/`)**: All 6 invariants (`INV-001`–`INV-006`) across valid, invalid, and edge cases, plus all 9 simulator scenarios against `sample_data/expected_outcomes.json`.
-- **Property-Based & Stateful Tests (`tests/property/`, `tests/unit/test_property_based.py`)**: Hypothesis arrival-order invariance, duplicate idempotency, missing metadata, sequence collisions, untrusted customer text, and `VoiceAgentTraceStateMachine` (`RuleBasedStateMachine`).
-- **Adversarial & Mutation Tests (`tests/adversarial/`)**: 37 scenarios across Categories A–G evaluated against `IndependentOracle` (1.00 precision, recall, F1, 0 disagreements) + Controlled Mutations 1–8.
-- **Metamorphic Tests (`tests/metamorphic/`)**: Metamorphic Relations 1–8 verified independently on Engine A and Engine B.
-- **Regression Suite (`tests/regression/`)**: Version-controlled artifacts `REG-001` through `REG-005` (including Hypothesis counterexample `REG-004` and re-escalation bug `REG-005`).
-- **Integration & Concurrency Tests (`tests/integration/`)**: FastAPI lifecycle, concurrent audit requests, simulated DB failure (HTTP 503), call isolation, transactional outbox, Redis Streams + DLQ + `XAUTOCLAIM` recovery, LangGraph `interrupt()`/`Command(resume=...)` across restart, and reviewer auth (`401` vs `200`).
+All 48 tests run offline with zero paid APIs.
 
-## 2. Execution Commands
+## Suite Breakdown
+
+- **Unit (`tests/unit/`):** AST engine-isolation checks, trace normalization (empty calls, idempotent retries, conflicting `event_id`s, out-of-order sorting, missing/colliding sequence numbers, naive timestamps, `call_id` isolation, all 18 `EventType`s), policy validation, comparator disagreement/missing-finding logic, and engine exception handling.
+- **Invariants (`tests/invariants/`):** Valid, invalid, and edge cases for all 6 invariants (`INV-001`–`INV-006`) plus all 9 simulator scenarios checked against `sample_data/expected_outcomes.json`.
+- **Property-Based & Stateful (`tests/property/`, `tests/unit/test_property_based.py`):** Hypothesis arrival-order permutation invariance, duplicate idempotency, missing-field/collision checks, untrusted customer text invariance, and `WatchTowerTraceStateMachine` (`RuleBasedStateMachine`).
+- **Adversarial & Mutations (`tests/adversarial/`):** 37 adversarial scenarios across 7 categories (Identity, Consent, Authorization, Duplicate Actions, Ordering, Escalation, Untrusted Instructions) scored against `IndependentOracle`, plus Controlled Mutations 1–8.
+- **Metamorphic (`tests/metamorphic/`):** Relations 1–8 verified independently on Engine A and Engine B.
+- **Regression Corpus (`tests/regression/cases/`):** 5 locked JSON cases (`REG-001`–`REG-005`) preserving real bugs caught during development.
+- **Integration & Concurrency (`tests/integration/`):** FastAPI CRUD + audit flow, concurrent audit requests, simulated DB outage (`503`), call isolation, transactional outbox, Redis Streams + DLQ + `XAUTOCLAIM` recovery, LangGraph `interrupt()`/`Command(resume=...)` across restart, and reviewer auth (`401` vs `200`).
+
+## Commands
+
 ```bash
 uv run pytest -v
-uv run pytest -v tests/property tests/unit/test_property_based.py
-uv run pytest -v tests/adversarial tests/metamorphic
-uv run pytest -v tests/regression
 uv run mypy src
+cd frontend && npm run build
 ```
 
-## 3. Actual Observed Results
-- **`uv run pytest -v`**: **48 passed, 0 failed, 0 skipped in 7.02 s** (executed against `aiosqlite` and `InMemoryStreamStore` fallback because `docker`, `redis-server`, and `psql` are not installed on this host).
-- **`uv run mypy src`**: **Success: no issues found in 72 source files**.
-- **`cd frontend && npm run build`**: **`tsc -b && vite build` succeeded**.
-- **`uv run ruff check src tests`**: Unused imports fixed; `E501` (>100 char) line-length formatting items remain.
+## Observed Results
+
+- `uv run pytest -v`: **48 passed, 0 failed, 0 skipped in 7.20 s** (backed by `aiosqlite` and `InMemoryStreamStore` because `docker`, `redis-server`, and `psql` are not installed on this host).
+- `uv run mypy src`: **Success: no issues found in 72 source files**.
+- `cd frontend && npm run build`: **`tsc -b && vite build` succeeded in 1.18 s**.
+- `uv run ruff check src tests`: Unused imports removed; `E501` (>100 char) line-length formatting items remain.
